@@ -194,6 +194,7 @@ export function initInfographDiscovery(deck: RevealLike): Promise<void> {
       if (/print-pdf/.test(location.search) || deck.getCurrentSlide() === slide) draw()
     }
 
+    updateDetails()
     renderWhenVisible()
     deck.on('slidechanged', renderWhenVisible)
     window.addEventListener('resize', () => {
