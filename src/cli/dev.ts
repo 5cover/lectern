@@ -1,7 +1,8 @@
 import http from 'node:http'
+import { relative } from 'node:path'
 import { createServer } from 'vite'
 import { htmlShell } from '../render/template'
-import { clientEntrySource, presentAlias } from './paths'
+import { CLIENT_ENTRY, clientEntrySource, posix, presentAlias } from './paths'
 import { fsAllow, renderDeckViaVite } from './render'
 
 export interface DevOptions {
@@ -17,6 +18,8 @@ export async function dev({ deckPath, port }: DevOptions): Promise<void> {
     appType: 'custom',
     esbuild: { jsx: 'automatic', jsxImportSource: '@5cover/lectern' },
     resolve: { alias: presentAlias() },
+    // The deck HTML is generated on demand, so Vite cannot discover this entry from disk.
+    optimizeDeps: { entries: [posix(relative(process.cwd(), CLIENT_ENTRY))] },
     server: { middlewareMode: true, fs: { allow: fsAllow(deckPath) } },
   })
 
