@@ -73,12 +73,9 @@ function NodeDetails({ node }: { node?: DiscoveryNode }) {
   if (!node) return <p class="lectern-infograph-empty">Nœud introuvable.</p>
   return (
     <div class="lectern-infograph-detail">
-      <div style="gap:1em;display:flex;justify-content:space-between;align-items:center">
-        <span class="lectern-infograph-kind">{node.kind}</span>
-        <span style="text-align:center;">{node.title}</span>
-        <span class="lectern-infograph-key" style="text-align:right">
-          {node.key}
-        </span>
+      <div style="position:relative">
+        <span style="position:absolute" class="lectern-infograph-kind">{node.kind}</span>
+        <span style="display:inline-block;width:100%;text-align:center;">{node.title}</span>
       </div>
       {node.summary ? <p class="lectern-infograph-summary">{node.summary}</p> : null}
       <Metadata value={node} />
