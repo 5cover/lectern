@@ -1,6 +1,6 @@
 {
   "name": "@5cover/lectern",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Author professional reveal.js slide decks as typed TSX components, styled by the ENGIE Fluid design system.",
   "type": "module",
   "license": "MIT",
